@@ -12,7 +12,7 @@ const productsCreate = (req, res) => {
 };
 
 const productsByType = (req, res) => {
-    Product.find().then(products => {
+    Product.find(req.query.type ? { type: req.query.type } : {}).then(products => {
         if (products.length === 0) {
             return res.status(404).json({ message: "No products found." });
         }
