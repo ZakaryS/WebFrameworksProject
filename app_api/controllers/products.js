@@ -4,7 +4,7 @@ const Product = mongoose.model('Product');
 const productsCreate = (req, res) => {
     Product.create({
         name: req.body.name,
-        price: req.body.price,
+        cost: req.body.cost,
         mass: req.body.mass,
         type: req.body.type,
         image: req.body.image
@@ -35,7 +35,7 @@ const productsUpdateOne = (req, res) => {
     if (req.params && req.params.productid) {
         Product.findByIdAndUpdate(req.params.productid, {
             name: req.body.name,
-            price: req.body.price,
+            cost: req.body.cost,
             mass: req.body.mass,
             type: req.body.type,
             image: req.body.image
