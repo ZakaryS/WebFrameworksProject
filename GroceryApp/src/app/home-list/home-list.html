@@ -1,0 +1,16 @@
+<div class="row">
+    @for (foodstuff of product; track foodstuff._id) {
+      <div class="col-12 col-md-4 mb-4">
+        <div class="card h-100">
+          <img [src]="foodstuff.image" class="card-img-top" alt="{{ foodstuff.name }}">
+
+          <div class="card-body">
+            <h5 class="card-title">{{ foodstuff.name }}</h5>
+            <p class="card-text">Cost: €{{ foodstuff.cost }}</p>
+            <p class="card-text">Mass: {{ foodstuff.mass }}g</p>
+            <p class="card-text">Type: {{ foodstuff.type }}</p>
+          </div>
+        </div>
+      </div>
+    }
+</div>
